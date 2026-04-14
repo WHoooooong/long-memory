@@ -2,6 +2,27 @@
 
 Use this when a product manager wants an OpenSpec-style memory system that survives across agents and conversations.
 
+## Install
+
+Install into the current project with one command:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WHoooooong/long-memory/main/install.sh | bash
+```
+
+This will:
+- create `./.long-memory/`
+- add or update the Long Memory block in the root `AGENTS.md`
+- install the default bootstrap files
+
+Useful variants:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WHoooooong/long-memory/main/install.sh | LONG_MEMORY_FORCE=1 bash
+curl -fsSL https://raw.githubusercontent.com/WHoooooong/long-memory/main/install.sh | LONG_MEMORY_HOME=./.ai/long-memory bash
+curl -fsSL https://raw.githubusercontent.com/WHoooooong/long-memory/main/install.sh | LONG_MEMORY_SKIP_AGENTS=1 bash
+```
+
 ## What it does
 
 This skill helps with:
@@ -183,6 +204,9 @@ Bootstrap helper:
 - `bash SKILLs/github/long-memory/scripts/init_long_memory.sh`
 - `LONG_MEMORY_HOME=~/long-memory bash SKILLs/github/long-memory/scripts/init_long_memory.sh`
 
+Standalone installer:
+- `curl -fsSL https://raw.githubusercontent.com/WHoooooong/long-memory/main/install.sh | bash`
+
 If the user simply says `use long-memory`, the agent should:
 - auto-discover the memory home
 - load the startup files
@@ -193,6 +217,7 @@ If the user simply says `use long-memory`, the agent should:
 
 First-time setup:
 - "Initialize long-memory for this workspace."
+- or run the install command from the GitHub repo
 
 Daily use:
 - "Use long-memory for this task."
@@ -214,6 +239,14 @@ Recommended defaults:
 Tracking choice:
 - commit `.long-memory/` if the memory should be shared with collaborators
 - keep it local or gitignored if it is personal working memory
+
+## Upgrade
+
+Re-run the installer with force:
+
+```bash
+curl -fsSL https://raw.githubusercontent.com/WHoooooong/long-memory/main/install.sh | LONG_MEMORY_FORCE=1 bash
+```
 
 ## Notes
 
