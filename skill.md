@@ -81,12 +81,31 @@ Keep current truth separate from dated updates:
 
 - Current truth: `profile.md`, `current.md`, `next.md`
 - Dated updates: files under `sessions/`
+- Evidence, not primary truth: older session files
 
 Promote an item into durable memory only when:
 - the user states it directly, or
 - the same pattern appears more than once
 
 If you infer a pattern from behavior, mark it as inferred until the user confirms it.
+
+# Retrieval Model
+
+Do not read the whole session history by default.
+
+Default read path:
+1. `AGENTS.md`
+2. `profile.md`
+3. `current.md`
+4. `next.md`
+5. the most recent 1 to 3 session files
+
+Read older session files only when:
+- tracing a conflict
+- validating a repeated pattern
+- doing review or cleanup
+
+The goal is stable read cost even when the number of dated notes grows.
 
 # Memory Filter
 
@@ -123,10 +142,23 @@ Default cleanup rule:
 - move stale active items out of `current.md`
 - keep uncertain or weak signals in `sessions/` or the review queue instead of `profile.md`
 
+# Conflict Resolution
+
+Resolve conflicts in this order:
+1. latest explicit user instruction
+2. standing rules in `profile.md`
+3. confirmed preferences in `profile.md`
+4. active continuity in `current.md`
+5. inferred patterns
+6. older session files
+
+Treat session files as evidence, not the highest truth.
+If an old session conflicts with a newer explicit instruction, keep the old session as history but downgrade its authority.
+
 # Working Rules
 
 - If no memory home exists, initialize one from `assets/bootstrap/.long-memory/`.
-- At session start, read `AGENTS.md`, `profile.md`, `current.md`, `next.md`, and the most recent session file.
+- At session start, read `AGENTS.md`, `profile.md`, `current.md`, `next.md`, and the most recent 1 to 3 session files.
 - At session end, update today's session file first, then refresh `current.md` and `next.md`, then promote stable items into `profile.md`.
 - When a durable item is added or updated, include lightweight evidence when useful, such as source, confidence, and last confirmed date.
 - Keep `AGENTS.md`, `profile.md`, `current.md`, and `next.md` short enough to scan quickly.
@@ -140,6 +172,8 @@ Default cleanup rule:
 - Do not decide Git tracking policy unless the user asks. The memory home may be committed or kept local.
 - Use `current.md` for active continuity, not for durable identity.
 - Use a review queue for weak signals or stale items that need verification.
+- Use `sessions/` as an evidence log, not the main daily read path.
+- During cleanup, fold repeated evidence into current truth and leave old session files as searchable history.
 
 # Output Shape
 
@@ -159,6 +193,7 @@ When resuming:
 When reviewing:
 - inspect inferred patterns, stale workstreams, conflicting rules, and weak signals
 - promote, downgrade, merge, or delete items to keep the memory useful
+- consolidate repeated signals so future retrieval depends less on older session files
 
 Do not dump full chat transcripts into the memory home.
 Summarize the signals that matter for future work.

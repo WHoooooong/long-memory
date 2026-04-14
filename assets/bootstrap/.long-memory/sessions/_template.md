@@ -6,5 +6,6 @@
 - Kept temporary:
 - Decisions:
 - Open questions:
+- Conflicts noticed:
 - Review later:
 - Next step:

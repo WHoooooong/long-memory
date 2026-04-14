@@ -15,3 +15,6 @@
 
 ## Standing Rules
 - [Rule] | source: explicit | last confirmed: YYYY-MM-DD
+
+## Conflict Resolution
+- latest explicit instruction > standing rules > confirmed preferences > current state > inferred patterns > older sessions

@@ -13,11 +13,13 @@
 ## AGENTS.md
 
 - Discover the Long Memory home before asking for context that may already exist.
-- Read `profile.md`, `current.md`, `next.md`, and the latest session note first.
+- Read `profile.md`, `current.md`, `next.md`, and the latest 1 to 3 session notes first.
+- Treat older session notes as evidence, not the main read path.
 - During work, separate durable signals from temporary details.
 - Label candidate signals as explicit, repeated, or inferred.
 - Before stopping, update today's session note, then refresh `current.md` and `next.md`, then promote durable items into `profile.md`.
 - Keep weak or stale items in a review queue instead of forcing them into durable memory.
+- If a conflict appears, follow the latest explicit instruction and downgrade older conflicting evidence.
 - Do not store secrets or raw sensitive data.
 
 ## profile.md
@@ -38,6 +40,9 @@
 ### Standing Rules
 - [Rule] | source: explicit | last confirmed: YYYY-MM-DD
 
+### Conflict Resolution
+- latest explicit instruction > standing rules > confirmed preferences > current state > inferred patterns > older sessions
+
 ## current.md
 
 ### Active Workstreams
@@ -51,6 +56,9 @@
 
 ### Review Queue
 - [Weak signal or stale item]: why it needs review
+
+### Cleanup Notes
+- [What should be folded, archived, or downgraded next]
 
 ## next.md
 
@@ -68,5 +76,6 @@
 - Kept temporary:
 - Decisions:
 - Open questions:
+- Conflicts noticed:
 - Review later:
 - Next step:

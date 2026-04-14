@@ -94,7 +94,9 @@ Before asking for background that may already be known, read:
 - `.long-memory/profile.md`
 - `.long-memory/current.md`
 - `.long-memory/next.md`
-- the latest note under `.long-memory/sessions/`
+- the latest 1 to 3 notes under `.long-memory/sessions/`
+
+Treat older session notes as evidence, not the main read path.
 
 If the session creates durable value, sync `.long-memory/` before stopping:
 - update today's session note
@@ -102,6 +104,7 @@ If the session creates durable value, sync `.long-memory/` before stopping:
 - refresh `next.md`
 - promote only explicit or repeated patterns into `profile.md`
 - keep weak or stale signals in the review queue instead of forcing them into profile
+- if a conflict appears, keep the latest explicit user instruction as the active truth
 
 Do not store secrets or raw sensitive data in Long Memory.
 <!-- END:long-memory-rules -->

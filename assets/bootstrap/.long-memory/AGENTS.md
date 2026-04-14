@@ -2,7 +2,8 @@
 
 ## Before Work
 - Discover the Long Memory home.
-- Read `profile.md`, `current.md`, `next.md`, and the latest session note first.
+- Read `profile.md`, `current.md`, `next.md`, and the latest 1 to 3 session notes first.
+- Treat older session notes as evidence, not the main read path.
 
 ## During Work
 - Separate durable signals from temporary details.
@@ -14,6 +15,7 @@
 - Refresh `current.md` and `next.md`.
 - Promote only explicit or repeated patterns into `profile.md`.
 - Keep weak or stale items in a review queue.
+- If a conflict appears, keep the latest explicit instruction as the active truth.
 
 ## Guardrails
 - Keep one canonical memory home.

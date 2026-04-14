@@ -11,3 +11,6 @@
 
 ## Review Queue
 - [Weak signal or stale item]: why it needs review
+
+## Cleanup Notes
+- [What should be folded, archived, or downgraded next]

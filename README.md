@@ -86,6 +86,53 @@ Default cleanup rule:
 - archive stale workstreams and open threads that no longer matter
 - keep `profile.md`, `current.md`, and `next.md` easy to scan in under two minutes
 
+## How it stays fast
+
+Long Memory should not work by replaying every dated note on every session.
+
+Default retrieval order:
+1. `AGENTS.md`
+2. `profile.md`
+3. `current.md`
+4. `next.md`
+5. the most recent 1 to 3 files in `sessions/`
+
+Older session files are evidence, not the primary read path.
+Read them only when:
+- a conflict needs to be traced
+- a repeated pattern needs more evidence
+- a review or cleanup pass is being done
+
+This keeps the daily read cost stable even as dates increase.
+
+## Conflict rule
+
+Conflicts will happen over time.
+Long Memory should resolve them in this order:
+1. latest explicit user instruction
+2. standing rules in `profile.md`
+3. confirmed preferences in `profile.md`
+4. active continuity in `current.md`
+5. inferred patterns
+6. older session notes
+
+Practical rule:
+- session files are evidence, not the highest truth
+- `profile.md`, `current.md`, and `next.md` are the current truth after consolidation
+- if an old session conflicts with a newer explicit instruction, downgrade the old signal and keep it only as history
+
+## Review and cleanup
+
+As sessions grow, Long Memory should be reviewed periodically.
+
+Default review goals:
+- fold repeated session signals into `profile.md` or `current.md`
+- archive or remove stale workstreams and open threads
+- downgrade weak signals into the review queue
+- keep only current truth in the main read path
+
+If the memory starts feeling noisy, run review before adding more structure.
+
 ## When to use it
 
 Use it when:
@@ -149,7 +196,7 @@ Startup read order:
 2. `profile.md`
 3. `current.md`
 4. `next.md`
-5. the most recent file in `sessions/`
+5. the most recent 1 to 3 files in `sessions/`
 
 End-of-session sync:
 1. write or update today's session note
@@ -164,7 +211,7 @@ End-of-session sync:
 ```mermaid
 flowchart TD
     A[Start Session] --> B[Discover Long Memory Home]
-    B --> C[Read AGENTS.md, profile.md, current.md, next.md, latest session]
+    B --> C[Read AGENTS.md, profile.md, current.md, next.md, latest 1-3 sessions]
     C --> D[Do the actual task]
     D --> E[Capture candidate signals]
     E --> F[Sync before stopping]
